@@ -112,13 +112,15 @@ h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.02em;color:var(--navy
   .top p{font-size:1.0625rem;margin-top:10px}
   .top-cta{gap:10px;margin-top:16px}
   .top-cta .btn{flex:1;padding:0 10px;min-height:54px;font-size:1.125rem}
+  .end-cta{flex-direction:column}
+  .end-cta .btn{flex:none;width:100%;min-height:60px;font-size:1.25rem}
   .street{padding-top:16px}
   .bar{
     display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;
     background:var(--navy);padding:8px 8px calc(8px + env(safe-area-inset-bottom));
   }
   .bar .btn{flex:1;min-height:52px;padding:0 8px}
-  .js .bar.is-hidden{display:none}
+  .top .top-cta{display:none}
 }
 @media (max-width:359px){
   .head-wa{display:none}
@@ -183,7 +185,7 @@ h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.02em;color:var(--navy
 
 /* real photos, when there are some */
 .proof-list{display:grid;gap:28px;margin-top:20px}
-.proof-list img{width:100%;height:auto}
+.proof-list img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .proof-list figcaption{font-weight:700;font-size:1.125rem;margin-top:10px;color:var(--navy)}
 
 /* reviews */
@@ -226,7 +228,7 @@ h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.02em;color:var(--navy
 /* footer */
 .foot{background:var(--navy);color:var(--white);padding:36px 0 40px;border-top:6px solid var(--green)}
 .callband + .foot,.foot.after-navy{border-top-color:var(--green)}
-.foot img{height:74px;width:auto}
+.foot img{height:64px;width:auto}
 .foot-grid{display:grid;gap:26px}
 .foot p{margin-top:14px;max-width:26em}
 .foot ul{list-style:none}
@@ -254,6 +256,15 @@ h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.02em;color:var(--navy
   .review-list blockquote p{font-size:1.75rem}
 }
 
-/* The photo section only appears once it contains a photo. */
-.proof{display:none}
-.proof:has(figure){display:block}
+
+/* big plain lines */
+.big-list{list-style:none;margin-top:16px;max-width:30em}
+.big-list li{padding:14px 0;border-top:2px solid var(--navy);font-size:clamp(1.3125rem,2.4vw,1.625rem);font-weight:800;line-height:1.2;letter-spacing:-.01em;color:var(--navy)}
+.big-list li:last-child{border-bottom:2px solid var(--navy)}
+.reviews .review-list{margin-top:0}
+#questions .qa{margin-top:0}
+.foot .foot-areas{margin-top:14px}
+.callband p{font-weight:600}
+@media (min-width:720px){
+  #questions .qa{grid-template-columns:repeat(3,1fr)}
+}
