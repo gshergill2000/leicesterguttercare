@@ -1,0 +1,155 @@
+/* Leicester Gutter Care. One stylesheet for every page. */
+@font-face{
+  font-family:"Archivo";
+  src:url("/assets/fonts/archivo-latin.woff2") format("woff2");
+  font-weight:400 900;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  --navy:#023367;
+  --green:#49a430;
+  --green-dark:#2f7f30;
+  --green-light:#8fd06a;
+  --wa:#25d366;
+  --ink:#10161d;
+  --white:#fff;
+  --brick:#b5482f;
+  --slate:#39434f;
+  --wrap:1160px;
+  --pad:20px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Archivo",Arial,Helvetica,sans-serif;
+  font-size:1.0625rem;
+  line-height:1.5;
+  color:var(--ink);
+  background:var(--white);
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--green);outline-offset:3px}
+.on-navy :focus-visible{outline-color:var(--white)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:0;background:var(--white);color:var(--navy);padding:12px 16px;font-weight:700;z-index:99}
+.skip:focus{left:0}
+
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.02em;color:var(--navy)}
+
+/* ---------- header ---------- */
+.head{border-bottom:6px solid var(--navy);background:var(--white)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.head-logo img{height:46px;width:auto}
+.head-contact{display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap;justify-content:flex-end}
+.head-contact a{display:inline-flex;align-items:center;min-height:48px;font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap}
+.head-tel{font-size:1.25rem;letter-spacing:-.01em}
+.head-wa{text-decoration:underline !important;text-decoration-thickness:3px !important;text-decoration-color:var(--green) !important;text-underline-offset:5px}
+.head-contact a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:56px;padding:0 26px;
+  font:inherit;font-weight:800;font-size:1.1875rem;line-height:1.1;
+  text-decoration:none;white-space:nowrap;
+  border:0;border-radius:3px;cursor:pointer;
+}
+.btn-call{background:var(--white);color:var(--navy)}
+.btn-wa{background:var(--wa);color:#06230f}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+
+/* ---------- top of homepage ---------- */
+.top{background:var(--navy);color:var(--white);padding:26px 0 30px}
+.top h1{color:var(--white);font-size:clamp(2.5rem,7.4vw,5.25rem);font-weight:800;max-width:15ch}
+.top h1 span{white-space:nowrap}
+.top p{font-size:1.125rem;max-width:34em;margin-top:14px}
+.top-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+/* ---------- the street (price list) ---------- */
+.street{padding:22px 0 34px}
+.street h2{font-size:1.25rem;letter-spacing:-.01em;line-height:1.2}
+.houses{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px}
+.house{display:flex;flex-direction:column;text-decoration:none;color:var(--navy);height:100%}
+.houses li{display:block}
+.house-text{display:flex;flex-direction:column;flex:1}
+.house-pic{display:block;border-bottom:6px solid var(--navy)}
+.house-pic svg{width:100%;max-width:270px;height:auto}
+.house-name{display:block;font-weight:800;font-size:1.0625rem;line-height:1.15;margin-top:10px;padding-right:6px}
+.house-from{display:block;font-weight:600;font-size:1rem;line-height:1;margin-top:auto;padding-top:8px}
+.house-price{display:block;font-weight:900;font-size:clamp(2.5rem,11.4vw,6rem);line-height:.95;letter-spacing:-.04em}
+.house:hover .house-name{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--green);text-underline-offset:4px}
+.street-note{margin-top:20px;max-width:44em}
+.street-note a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* house drawing colours */
+.h-brick{fill:var(--brick)}
+.h-brick-far{fill:#e3c0b5}
+.h-roof{fill:var(--slate)}
+.h-roof-far{fill:#b9c0c8}
+.h-render{fill:#efe4cc}
+.h-render-far{fill:#f4efe3}
+.h-glass{fill:#fff}
+.h-glass-far{fill:#fff;opacity:.75}
+.h-door{fill:var(--navy)}
+.h-door-far{fill:#a9b8ca}
+.h-gutter{stroke:var(--green);stroke-width:5;stroke-linecap:square;fill:none}
+.h-pipe{stroke:var(--green);stroke-width:3.5;stroke-linecap:butt;fill:none}
+
+/* ---------- call / WhatsApp bar on phones ---------- */
+.bar{display:none}
+
+@media (max-width:719px){
+  body{padding-bottom:76px}
+  .head-logo img{height:40px}
+  .head-tel{font-size:1.125rem}
+  .head-contact{gap:0 14px}
+  .top{padding:18px 0 22px}
+  .top p{font-size:1.0625rem;margin-top:10px}
+  .top-cta{gap:10px;margin-top:16px}
+  .top-cta .btn{flex:1;padding:0 10px;min-height:54px;font-size:1.125rem}
+  .street{padding-top:16px}
+  .bar{
+    display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:var(--navy);padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .bar .btn{flex:1;min-height:52px;padding:0 8px}
+  .js .bar.is-hidden{display:none}
+}
+@media (max-width:359px){
+  .head-wa{display:none}
+}
+@media (min-width:720px){
+  :root{--pad:32px}
+  .head-logo img{height:60px}
+  .head-tel{font-size:1.625rem}
+  .head-wa{font-size:1.125rem}
+  .top{padding:44px 0 48px}
+  .top p{font-size:1.3125rem;margin-top:20px}
+  .top-cta{margin-top:28px}
+  .street{padding:34px 0 56px}
+  .street h2{font-size:1.5rem}
+  .houses{margin-top:10px}
+  .house-name{font-size:1.375rem;margin-top:16px}
+  .house-from{font-size:1.125rem;padding-top:12px}
+}
+@media (min-width:960px){
+  .top{padding:36px 0 40px}
+  .top h1{max-width:none;font-size:clamp(3.5rem,5.6vw,4.75rem)}
+  .top h1 span{display:block}
+  .houses{border-bottom:6px solid var(--navy);gap:24px}
+  .house{flex-direction:row;align-items:flex-end;gap:18px}
+  .house-pic{border-bottom:0;flex:0 0 42%}
+  .house-text{display:block;flex:1;padding-bottom:14px}
+  .house-from{padding-top:12px}
+  .house-name{margin-top:0}
+  .house-price{font-size:clamp(3rem,5.2vw,4.375rem)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
